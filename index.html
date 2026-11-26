@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cloud, DevOps and SRE Q&amp;A</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <button id="menuBtn" class="icon-btn menu-btn" aria-label="Toggle navigation">&#9776;</button>
+  <h1>DevOps Q&amp;A</h1>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search questions and answers (press / to focus)" autocomplete="off">
+  </div>
+  <div class="top-stats" id="topStats"></div>
+  <button id="themeBtn" class="icon-btn" aria-label="Toggle theme" title="Toggle theme">&#9788;</button>
+</header>
+
+<div class="layout">
+  <nav id="sidebar" class="sidebar" aria-label="Topics"></nav>
+
+  <main class="content">
+    <div class="filters">
+      <div class="chips" id="typeChips" role="group" aria-label="Question type"></div>
+      <select id="statusSel" aria-label="Status filter">
+        <option value="all">All status</option>
+        <option value="todo">Not mastered</option>
+        <option value="mastered">Mastered</option>
+        <option value="bookmarked">Bookmarked</option>
+      </select>
+      <button id="expandBtn" class="btn">Expand all</button>
+      <button id="resetBtn" class="btn ghost" title="Clear all filters">Reset filters</button>
+    </div>
+    <div id="resultInfo" class="result-info"></div>
+    <div id="list" class="list"></div>
+    <div id="pager" class="pager"></div>
+    <footer class="foot">
+      <button id="exportBtn" class="btn ghost">Export progress</button>
+      <label class="btn ghost file-btn">Import progress<input id="importFile" type="file" accept="application/json" hidden></label>
+      <button id="clearBtn" class="btn ghost danger">Clear progress</button>
+    </footer>
+  </main>
+</div>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

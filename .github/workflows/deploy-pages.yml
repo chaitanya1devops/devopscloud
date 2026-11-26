@@ -1,0 +1,45 @@
+# Automatically deploys static site (index.html, styles.css, app.js, data.js) to GitHub Pages
+
+name: Deploy DevOps Q&A to GitHub Pages
+
+on:
+  # Trigger on every push to the main branch
+  push:
+    branches: ["main"]
+
+  # Allow manual runs from the GitHub Actions tab
+  workflow_dispatch:
+
+# Minimum permissions required for GitHub Pages deployment
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Prevent overlapping deployments while keeping in-progress runs safe
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload static site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          # Publish the repository root containing index.html, styles.css, app.js, data.js
+          path: "."
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
