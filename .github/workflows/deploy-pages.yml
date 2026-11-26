@@ -33,6 +33,10 @@ jobs:
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
+        with:
+          enablement: true
+          # This must be a PAT; GITHUB_TOKEN cannot enable Pages for a repository.
+          token: ${{ secrets.PAGES_ENABLEMENT_TOKEN }}
 
       - name: Upload static site artifact
         uses: actions/upload-pages-artifact@v3
